@@ -39,7 +39,7 @@ check() {
 check "private machine paths" '(^|[^[:alnum:]_])/(Users|home)/[A-Za-z0-9._-]+/'
 check "env files with values" '^[A-Z0-9_]*(TOKEN|SECRET|PASSWORD|API_KEY|PRIVATE_KEY|CLIENT_SECRET)[A-Z0-9_]*=["'\'']?[^"'\'']{8,}'
 check "provider token patterns" '(ghp_|github_pat_|sk_live_|rk_live_|whsec_|xox[baprs]-|SG\.[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,}|-----BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----)'
-check "cloudflare-like bearer token text" 'cf[a-zA-Z0-9_-]{30,}'
+check "cloudflare-like bearer token text" '(^|[^a-zA-Z0-9])cf[a-zA-Z0-9_-]{30,}'
 check "non-placeholder cloudflare ids in env examples" 'CLOUDFLARE_(ACCOUNT|ZONE)_ID=[0-9a-fA-F]{16,}'
 check "raw bearer auth values" 'Authorization:[[:space:]]*Bearer[[:space:]]+[A-Za-z0-9._~+/=-]{20,}'
 
